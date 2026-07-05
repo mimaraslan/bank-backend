@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew.bat bootRun *)",
+      "Bash(powershell -NoProfile -Command \"Get-NetTCPConnection -LocalPort 8080 -ErrorAction SilentlyContinue\")",
+      "Bash(./gradlew.bat --stop)",
+      "Bash(./gradlew.bat clean *)",
+      "Bash(./gradlew.bat bootRun)",
+      "Bash(tail -n 40 /tmp_bootrun_check.log)",
+      "Bash(./gradlew.bat bootRun --args='--debug' > /tmp_never_used 2>&1 & *)",
+      "Bash(pkill -f gradlew)",
+      "Bash(pkill -f GradleDaemon)",
+      "Bash(break)"
+    ],
+    "additionalDirectories": [
+      "\\"
+    ]
+  }
+}
