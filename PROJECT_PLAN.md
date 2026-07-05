@@ -18,3 +18,6 @@ Postman'de de test etmek istiyorum.
 
 Ledger diye modelim olsun.
 Sistemde kayıtlı olan Account'ın birden fazla Ledger'ı olabilir.
+
+
+Ledger hesaplar arası para transferi yapmak istiyorum.  

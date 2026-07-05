@@ -1,0 +1,11 @@
+.git
+.idea
+.gradle
+build
+out
+*.md
+postman
+api-docs-live.json
+PROJECT_PLAN.md
+CLAUDE.md
+HELP.md

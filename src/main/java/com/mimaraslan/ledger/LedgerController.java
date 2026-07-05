@@ -1,6 +1,5 @@
 package com.mimaraslan.ledger;
 
-import com.mimaraslan.account.exception.ResourceNotFoundException;
 import com.mimaraslan.ledger.dto.LedgerRequest;
 import com.mimaraslan.ledger.dto.LedgerResponse;
 import org.springframework.http.HttpStatus;
@@ -53,10 +52,5 @@ public class LedgerController {
             @PathVariable Long ledgerId) {
         service.delete(accountId, ledgerId);
         return ResponseEntity.noContent().build();
-    }
-
-    @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<String> handleNotFound(ResourceNotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 }
