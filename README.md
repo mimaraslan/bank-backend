@@ -1,6 +1,16 @@
-# Yapay Zekâ Bank Projesi
+# Yapay Zekâ Bank Projesi — Backend
 
-Spring Boot ile geliştirilen banka backend projesi. `Account` (hesap) ve `Ledger` (defter/hesap cüzdanı) modelleri için tam CRUD REST API sunar.
+Spring Boot ile geliştirilen REST API. `Account` (hesap) ve `Ledger` (defter) modelleri için tam CRUD işlemleri sunar.
+
+Web arayüzü kardeş projede bulunur: [`../bank-frontend`](../bank-frontend) (Next.js + Ant Design).
+
+## Çalışma Alanı
+
+```
+ai/
+├── bank-backend/     # Bu repo — Spring Boot API (port 8080)
+└── bank-frontend/  # Next.js web arayüzü (port 3000)
+```
 
 ## Teknoloji Yığını
 
@@ -11,6 +21,7 @@ Spring Boot ile geliştirilen banka backend projesi. `Account` (hesap) ve `Ledge
 - PostgreSQL
 - springdoc-openapi (Swagger UI)
 - BCrypt ile şifre hashleme
+- CORS (`localhost:3000` için frontend erişimi)
 - Test: JUnit 5 (JUnit Platform)
 
 ## Ön Koşullar
@@ -34,19 +45,27 @@ gradlew.bat test       # tüm testleri çalıştırır
 
 Uygulama varsayılan olarak **8080** portunda ayağa kalkar.
 
-## Frontend
+### Tam yığın (backend + frontend)
 
-Web arayüzü ayrı bir Next.js projesi olarak `d:\workspace\ai\bank-frontend` konumunda bulunur (React + Ant Design).
-
-Backend çalışırken (`gradlew.bat bootRun`, port **8080**) aşağıdaki komutlarla frontend'i başlatın:
+1. PostgreSQL'i başlatın ve `bankdb` veritabanının hazır olduğundan emin olun.
+2. Backend: bu dizinde `gradlew.bat bootRun`
+3. Frontend: kardeş dizinde `npm install` ve `npm run dev`
 
 ```powershell
-cd d:\workspace\ai\bank-frontend
+# Terminal 1 — backend
+cd bank-backend
+gradlew.bat bootRun
+
+# Terminal 2 — frontend
+cd ..\bank-frontend
 npm install
 npm run dev
 ```
 
-Tarayıcıda http://localhost:3000/accounts adresini açın. Frontend, backend API'sine `NEXT_PUBLIC_API_BASE_URL` (varsayılan: `http://localhost:8080`) üzerinden bağlanır.
+- API: http://localhost:8080
+- Web arayüzü: http://localhost:3000/accounts
+
+Frontend, `NEXT_PUBLIC_API_BASE_URL` ortam değişkeni ile backend'e bağlanır (varsayılan: `http://localhost:8080`). Ayrıntılar için [`../bank-frontend/README.md`](../bank-frontend/README.md) dosyasına bakın.
 
 ## REST API
 
@@ -79,13 +98,13 @@ Yanıtta şifre dönmez; yalnızca `id`, `email`, `username`, `firstName`, `last
 
 Bir Account'ın birden fazla Ledger'ı olabilir. Base path: `/accounts/{accountId}/ledgers`
 
-| Metod  | Endpoint                                      | Açıklama                    | Yanıt   |
-|--------|-----------------------------------------------|-----------------------------|---------|
-| POST   | `/accounts/{accountId}/ledgers`               | Yeni ledger oluştur         | 201     |
-| GET    | `/accounts/{accountId}/ledgers`               | Hesaba ait ledger'ları listele | 200  |
-| GET    | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger getir                | 200/404 |
-| PUT    | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger güncelle             | 200/404 |
-| DELETE | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger sil                  | 204/404 |
+| Metod  | Endpoint                                      | Açıklama                       | Yanıt   |
+|--------|-----------------------------------------------|--------------------------------|---------|
+| POST   | `/accounts/{accountId}/ledgers`               | Yeni ledger oluştur            | 201     |
+| GET    | `/accounts/{accountId}/ledgers`               | Hesaba ait ledger'ları listele | 200     |
+| GET    | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger getir                   | 200/404 |
+| PUT    | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger güncelle                | 200/404 |
+| DELETE | `/accounts/{accountId}/ledgers/{ledgerId}`    | Ledger sil                     | 204/404 |
 
 **Create / Update body örneği:**
 
@@ -156,3 +175,4 @@ src/main/java/com/mimaraslan/
 
 - Lint/format aracı şu an için konfigüre edilmemiştir.
 - Testler de aynı PostgreSQL veritabanını kullanır ([`src/test/resources/application.properties`](src/test/resources/application.properties)).
+- Kimlik doğrulama (login/JWT) henüz yoktur; tüm endpoint'ler herkese açıktır.
